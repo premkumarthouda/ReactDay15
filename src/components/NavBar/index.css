@@ -1,0 +1,50 @@
+/* Write your code here. */
+.nav-container {
+  display: flex;
+  flex-direction: column;
+  background-color: #9796f0;
+  background-size: cover;
+}
+.nav-items {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+
+  margin: 10px;
+}
+.navbar {
+  display: flex;
+  flex-direction: row;
+}
+.logo {
+  height: 50px;
+  width: 59px;
+
+  align-self: center;
+}
+.nav-para {
+  font-family: 'Roboto';
+  font-size: 25px;
+  color: #ffffff;
+  align-self: center;
+}
+.score-container {
+  display: flex;
+  flex-direction: row;
+}
+.Score {
+  font-family: 'Roboto';
+  font-size: 25px;
+  color: #ffffff;
+  align-self: center;
+  margin: 10px;
+}
+@media screen and (mid-width: 768px) {
+  .nav-items {
+    justify-content: space-between;
+  }
+  .score-container {
+    display: flex;
+    flex-direction: row;
+  }
+}

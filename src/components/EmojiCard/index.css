@@ -1,0 +1,13 @@
+/* Write your code here. */
+.items-container {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff33;
+  margin: 20px;
+  padding: 10px;
+  border-radius: 16px;
+}
+.emoji-btn {
+  background-color: transparent;
+  border-color: transparent;
+}
