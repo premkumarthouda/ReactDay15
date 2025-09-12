@@ -3,8 +3,8 @@
   display: flex;
   flex-direction: column;
   background-image: linear-gradient(to right, #9796f0, #fbc7d4);
-
   background-size: cover;
+  height: 100vh;
 }
 
 .won-card-container {
@@ -13,7 +13,7 @@
   justify-content: center;
   align-items: center;
   background-color: rgba(255, 255, 255, 0.347);
-  margin: 20px;
+  margin: 10px;
   padding: 10px;
   border-radius: 16px;
 }
@@ -21,4 +21,35 @@
   height: 145px;
   width: 145px;
 }
-.won-heading{}
+.won-heading {
+  font-family: 'Roboto';
+  color: #ffffff;
+  font-size: 45px;
+}
+.won-para {
+  font-family: 'Roboto';
+  color: #ffffff;
+  font-size: 25px;
+
+  align-self: center;
+  text-align: center;
+}
+.won-score {
+  font-size: 25px;
+  font-family: 'Roboto';
+  color: #6a59ff;
+  font-weight: bold;
+  align-self: center;
+  text-align: center;
+}
+.btn-play {
+  color: #3d3d3d;
+  background-color: #ffce27;
+  font-weight: bold;
+  height: 40px;
+  width: 195px;
+  font-size: 20px;
+  font-family: 'Roboto';
+  border-radius: 10px;
+  border-color: transparent;
+}
