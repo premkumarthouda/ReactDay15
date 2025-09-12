@@ -27,7 +27,7 @@ class EmojiGame extends Component {
     topscore: 0,
     clickedlist: [],
     isWonGame: false,
-    islosseGame: false,
+    isLosseGame: false,
   }
   shuffledEmojisList = () => {
     const {emojisList} = this.props
@@ -37,37 +37,68 @@ class EmojiGame extends Component {
   onClickedEmoji = id => {
     const {clickedlist, score} = this.state
     const previd = clickedlist.find(each => each.id === id)
+
     if (!previd) {
       this.setState(prevState => ({score: prevState.score + 1}))
       const newClikcEmoji = {
         id,
         score,
       }
+      if (score === 11) {
+        // Check if score reaches 12
+        this.setState(prevState => ({
+          isWonGame: !prevState.isWonGame,
+          score: 12,
+        }))
+      }
+
       this.setState(prevState => ({
         clickedlist: [...prevState.clickedlist, newClikcEmoji],
       }))
       this.shuffledEmojisList()
     } else {
       this.setState(prevState => ({
-        islosseGame: !prevState.islosseGame,
-        topscore: prevState.score,
-        score: prevState.score - score,
+        isLosseGame: !prevState.isLosseGame,
       }))
+
       this.shuffledEmojisList()
     }
   }
 
+  onClickPlayAgain = () => {
+    const {score, topscore, clickedlist} = this.state
+    if (topscore < score) {
+      this.setState({topscore: score})
+    }
+    this.setState({
+      score: 0,
+      isWonGame: false,
+      isLosseGame: false,
+      clickedlist: [],
+    })
+  }
+
   render() {
-    const {score, topscore, isWonGame, islosseGame} = this.state
+    const {score, topscore, isWonGame, isLosseGame} = this.state
     const filterlist = this.shuffledEmojisList()
 
     return (
       <div>
-        <NavBar score={score} topScore={topscore} />
-        {isWonGame || islosseGame ? (
-          <WinOrLoseCard />
+        <NavBar
+          score={score}
+          topScore={topscore}
+          isWonGame={isWonGame}
+          isLosseGame={isLosseGame}
+        />
+        {isWonGame || isLosseGame ? (
+          <WinOrLoseCard
+            score={score}
+            isWonGame={isWonGame}
+            isLosseGame={isLosseGame}
+            onClickPlayAgain={this.onClickPlayAgain}
+          />
         ) : (
-          <div>
+          <div className="main-container">
             <div>
               <ul className="unorder-list">
                 {filterlist.map(each => (
