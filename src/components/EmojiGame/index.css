@@ -1,9 +1,14 @@
 /* Write your code here. */
+.main-container {
+  height: 100vh;
+
+  background-image: linear-gradient(to right, #9796f0, #fbc7d4);
+  background-size: cover;
+}
 .unorder-list {
   list-style: none;
   margin: 0px;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  background-image: linear-gradient(to right, #9796f0, #fbc7d4);
 }
