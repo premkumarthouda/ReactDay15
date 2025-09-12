@@ -48,3 +48,6 @@
     flex-direction: row;
   }
 }
+.para-containers {
+  display: flex;
+}
