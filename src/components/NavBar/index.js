@@ -3,7 +3,7 @@
 import './index.css'
 
 const NavBar = props => {
-  const {score, topScore} = props
+  const {score, topScore, isWonGame, isLosseGame} = props
   return (
     <div className="nav-container">
       <div className="nav-items">
@@ -13,11 +13,15 @@ const NavBar = props => {
             className="logo"
             alt="emoji logo"
           />
-          <p className="nav-para">Emoji Game</p>
+          <h1 className="nav-para">Emoji Game</h1>
         </div>
         <div className="score-container">
-          <p className="Score">Score: {score}</p>
-          <p className="Score">Top Score: {topScore}</p>
+          {isWonGame || isLosseGame ? null : (
+            <div className="para-containers">
+              <p className="Score">Score: {score}</p>
+              <p className="Score">Top Score: {topScore}</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
