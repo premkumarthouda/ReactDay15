@@ -8,11 +8,9 @@ const EmojiCard = props => {
   }
   return (
     <li className="items-container">
-      <div>
-        <button className="emoji-btn" onClick={onClickEmoji}>
-          <img src={emojiUrl} alt={emojiName} className="emoji-img" />
-        </button>
-      </div>
+      <button className="emoji-btn" onClick={onClickEmoji} type="button">
+        <img src={emojiUrl} alt={emojiName} className="emoji-img" />
+      </button>
     </li>
   )
 }
